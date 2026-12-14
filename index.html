@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telecel Ghana | Instant Loan Portal</title>
+  <style>
+    :root {
+      --primary: #e32526;
+      --primary-dark: #a61415;
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --accent: #050505;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #050505;
+      --muted: #525252;
+      --border: #e5e5e5;
+      --error: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(227, 37, 38, 0.14);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 75%, #ef4444 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.96;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      background: #fee2e2;
+      height: 6px;
+    }
+
+    .progress-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 14%;
+      transition: width 0.25s ease;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .step-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .tuner-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tuner-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .tuner-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .term-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .term-pill {
+      padding: 9px 6px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .term-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-name {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box.highlight .metric-val {
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-split {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--primary-border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .waiting-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #fee2e2;
+      border-top-color: var(--primary);
+      border-right-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .dev-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-row">
+        <h1>Telecel Ghana</h1>
+        <span class="badge">Loans GHS (+233)</span>
+      </div>
+      <p>Telecel Cash Loan Calculator & Instant Verification</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="body">
+      <!-- Step 1: Loan Calculator -->
+      <div id="step-1" class="step active">
+        <div class="step-title">1. Calculate Your Loan</div>
+        <div class="step-sub">Choose your loan amount in GHS (GHS 50 - GHS 25,000) and repayment term.</div>
+
+        <div class="tuner-card">
+          <div class="tuner-label">Selected Loan Amount (GHS)</div>
+          <div class="tuner-amount" id="tuner-display">GHS 50</div>
+          <input type="range" id="loan-tuner" min="50" max="25000" step="50" value="50" />
+          <div class="range-bounds">
+            <span>GHS 50</span>
+            <span>GHS 25,000</span>
+          </div>
+        </div>
+
+        <label>Repayment Period</label>
+        <div class="term-pills" id="term-pills">
+          <button type="button" class="term-pill" data-months="3">3 Months</button>
+          <button type="button" class="term-pill active" data-months="6">6 Months</button>
+          <button type="button" class="term-pill" data-months="12">12 Months</button>
+          <button type="button" class="term-pill" data-months="24">24 Months</button>
+          <button type="button" class="term-pill" data-months="36">36 Months</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box highlight">
+            <div class="metric-name">Monthly Installment</div>
+            <div class="metric-val" id="calc-monthly">GHS 8.70</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Interest Rate</div>
+            <div class="metric-val" id="calc-rate">15.0% p.a.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Total Interest</div>
+            <div class="metric-val" id="calc-interest">GHS 2.20</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Total Repayment</div>
+            <div class="metric-val" id="calc-total">GHS 52.20</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step1-next">Continue</button>
+      </div>
+
+      <!-- Step 2: Phone Number & PIN -->
+      <div id="step-2" class="step">
+        <div class="step-title">2. Enter Number & PIN</div>
+        <div class="step-sub">Enter your Telecel Ghana mobile number and PIN, then submit to wait for admin approval.</div>
+
+        <div class="form-group">
+          <div class="row-split">
+            <div>
+              <label for="county-code">Code</label>
+              <input type="text" id="county-code" value="+233" placeholder="+233" />
+            </div>
+            <div>
+              <label for="phone-number">Phone Number</label>
+              <input type="tel" id="phone-number" placeholder="e.g. 201234567" />
+            </div>
+          </div>
+          <div id="code-error" class="error-msg">Enter a valid country code (e.g. +233).</div>
+          <div id="phone-error" class="error-msg">Enter a valid Telecel Ghana phone number.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="pin-input">PIN</label>
+          <input type="password" id="pin-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="pin-error" class="error-msg">Please enter a valid 4-digit PIN.</div>
+        </div>
+
+        <div id="submit-error" class="error-msg" style="margin-bottom: 10px;"></div>
+        <button type="button" class="btn" id="pin-submit-btn">Submit to Admin</button>
+        <button type="button" class="btn btn-secondary" id="btn-step2-back">Back</button>
+      </div>
+
+      <!-- Step 3: Waiting for Admin Approval -->
+      <div id="step-3" class="step">
+        <div class="waiting-box">
+          <div class="spinner"></div>
+          <div class="step-title" id="waiting-title">Waiting for Admin Approval</div>
+          <p class="step-sub" id="waiting-desc" style="margin-top: 8px;">
+            Application <strong id="waiting-ref">TLC-...</strong> is waiting for admin approval.<br />
+            Please wait while the admin reviews your request.
+          </p>
+          <div id="dev-helper-box" class="dev-box"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: Enter 5-Digit OTP -->
+      <div id="step-4" class="step">
+        <div class="step-title">4. Enter 5-Digit OTP</div>
+        <div class="step-sub" id="otp-prompt-text">
+          Enter the 5-digit OTP code, then submit and wait for admin to approve or reject.
+        </div>
+
+        <div class="form-group">
+          <label for="otp-input">5-Digit OTP</label>
+          <input type="text" id="otp-input" class="code-input" inputmode="numeric" maxlength="5" placeholder="00000" />
+          <div id="otp-error" class="error-msg">Please enter a valid 5-digit OTP code.</div>
+        </div>
+
+        <button type="button" class="btn" id="otp-verify-btn">Submit 5-Digit OTP</button>
+      </div>
+
+      <!-- Step 5: Enter Last Code -->
+      <div id="step-5" class="step">
+        <div class="step-title">5. Enter Last Code</div>
+        <div class="step-sub" id="last-prompt-text">
+          Your 5-digit OTP is approved! Enter the <strong>last code</strong> and wait for final admin approval.
+        </div>
+
+        <div class="form-group">
+          <label for="last-code-input">Last Code</label>
+          <input type="text" id="last-code-input" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div id="last-code-error" class="error-msg">Please enter a valid last code (4 to 6 digits).</div>
+        </div>
+
+        <button type="button" class="btn" id="last-code-btn">Submit Last Code</button>
+      </div>
+
+      <!-- Step 6: Final Result -->
+      <div id="step-6" class="step">
+        <div class="waiting-box">
+          <div class="success-icon" id="final-icon">OK</div>
+          <div class="step-title" id="final-title">Application Approved</div>
+          <p class="step-sub" id="final-message" style="margin-top: 8px;">
+            Your Telecel Ghana loan application is complete.
+          </p>
+          <button type="button" class="btn" id="btn-reset">Apply Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+                </html>
+                
