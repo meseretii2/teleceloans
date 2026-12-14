@@ -1,0 +1,15 @@
+{
+  "name": "telecel-ghana-loan-portal",
+  "version": "1.0.0",
+  "description": "Telecel Ghana loan portal with phone + PIN approval, 6-digit OTP verification, and final code confirmation via Telegram",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
